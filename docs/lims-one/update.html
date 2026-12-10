@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update your LIMS-ONE</title>
+<meta name="description" content="How to update the Solution Engine software on a LIMS-ONE from a web browser.">
+<link rel="icon" href="../favicon.ico">
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f8; --card:#fff; --text:#1b2126; --muted:#5a656e; --line:#d9dee2; --accent:#0b5cad; --warn:#b45309; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16191c; --card:#202529; --text:#eceff1; --muted:#a3adb5; --line:#363d43; --accent:#7db8f5; --warn:#f0b060; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 "Segoe UI", system-ui, sans-serif; overflow-wrap:break-word; }
+  main, footer { max-width:860px; margin:0 auto; padding:0 20px; }
+  nav { margin-top:32px; }
+  h1 { font-size:1.9rem; line-height:1.2; margin:20px 0 12px; }
+  h2 { font-size:1.35rem; margin:44px 0 12px; }
+  h3 { font-size:1.1rem; margin:32px 0 6px; }
+  a { color:var(--accent); }
+  li { margin:6px 0; }
+  code { font-family:Consolas, ui-monospace, monospace; font-size:.93em; }
+  img { display:block; width:100%; height:auto; margin:14px 0; border:1px solid var(--line); border-radius:8px; }
+  .table { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); }
+  th, td { text-align:left; vertical-align:top; padding:10px 14px; border-bottom:1px solid var(--line); }
+  tbody th { width:30%; }
+  .note { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:6px; padding:12px 18px; margin:20px 0; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  footer { margin-top:44px; padding-bottom:48px; color:var(--muted); }
+  @media print { nav { display:none; } img, tr, .note { break-inside:avoid; } h2, h3 { break-after:avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="../">All downloads</a></nav>
+  <h1>Update your LIMS-ONE</h1>
+  <p>You can update the Solution Engine software on your LIMS-ONE from a web browser. Your settings, license and collected data are kept.</p>
+
+  <div class="note"><b>Allow 15 minutes, and update between jobs.</b> The engine restarts during the update. It doesn't collect machine data until it is running again.</div>
+
+  <h2>Before you start</h2>
+  <div class="table"><table>
+    <tbody>
+      <tr><th scope="row">Engine version</th><td>7.0.26342.2 or later. If yours is older, ask your LECS Energy representative to do this update for you.</td></tr>
+      <tr><th scope="row">Free disk space</th><td>At least 2 GB on the LIMS-ONE. See <b>Storage</b> on the <b>Overview</b> page.</td></tr>
+      <tr><th scope="row">Internet access</th><td>The LIMS-ONE needs internet access during the update. The download is about 300 MB.</td></tr>
+      <tr><th scope="row">Your computer</th><td>A current version of Chrome, Edge, Firefox or Safari, on the same network as the LIMS-ONE.</td></tr>
+      <tr><th scope="row">Address</th><td>The IP address of your LIMS-ONE.</td></tr>
+      <tr><th scope="row">Power</th><td>Don't turn off the LIMS-ONE during the update.</td></tr>
+    </tbody>
+  </table></div>
+  <p>You don't need an account, a password or an access token to download the update.</p>
+
+  <h3>If your network has a firewall</h3>
+  <p>Ask your IT team to let the LIMS-ONE make outgoing HTTPS connections (TCP port 443) to:</p>
+  <ul>
+    <li><code>ghcr.io</code> and <code>*.githubusercontent.com</code></li>
+    <li><code>*.docker.io</code>, <code>*.docker.com</code> and <code>*.cloudflarestorage.com</code>, which are normally needed only for the first update</li>
+  </ul>
+
+  <h2>Install the update</h2>
+
+  <h3>1. Open Engine Settings</h3>
+  <p>In your browser, go to <code>http://&lt;address&gt;:7200</code>, using the IP address of your LIMS-ONE. For example, <code>http://192.168.1.50:7200</code>. Then select <b>Engine Settings</b> in the menu on the left.</p>
+  <img src="images/engine-settings.png" width="1920" height="690" alt="The Engine Settings page, with Engine Settings selected in the left menu and the System / Maintenance section at the top.">
+
+  <h3>2. Check for an update</h3>
+  <p>In <b>System / Maintenance</b>, select <b>Check for updates</b>. Make sure that:</p>
+  <ul>
+    <li>The label at the top right says <b>SELF-UPDATE ENABLED</b>.</li>
+    <li><b>Registry Reachability</b> says <b>REACHABLE</b>. The text “HTTP 401” beside it is normal.</li>
+    <li><b>Latest Available</b> says <b>UPDATE</b>. If it says <b>UP TO DATE</b>, you already have the latest version and can stop here.</li>
+  </ul>
+  <p>Write down your <b>Running Version</b> in case you need support.</p>
+  <img src="images/update-available.png" width="1437" height="444" alt="The System / Maintenance section showing running version 7.0.26342.3, latest version 7.0.26342.4 and an UPDATE label.">
+
+  <h3>3. Start the update</h3>
+  <p>Select <b>Update now (restarts the engine)</b>. Leave <b>Target Version Tag</b> as it is, then select <b>Proceed with Update</b>.</p>
+  <img src="images/confirm-update.png" width="1437" height="848" alt="The Confirm Engine Self-Update message with the Proceed with Update and Cancel buttons.">
+
+  <h3>4. Wait for the engine to restart</h3>
+  <p><b>Update Progress</b> changes to <b>RUNNING</b>. The page may stop responding or lose its connection while the engine restarts. This is normal. Don't start the update again.</p>
+  <img src="images/update-running.png" width="1437" height="647" alt="Update Progress showing RUNNING.">
+
+  <h3>5. Check that it worked</h3>
+  <p>After a few minutes, refresh the page. The update is finished when <b>Update Progress</b> says <b>SUCCESS</b> and <b>Latest Available</b> says <b>UP TO DATE</b>. If it still says <b>RUNNING</b>, wait and refresh again.</p>
+  <img src="images/update-complete.png" width="1437" height="564" alt="Update Progress showing SUCCESS, with the running version now matching the latest version.">
+  <p>Finally, check that your machines are connected and their values are changing.</p>
+
+  <h2>If something goes wrong</h2>
+  <div class="table"><table>
+    <thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">The page doesn't open</th><td>Check the address, and that it starts with <code>http://</code> and ends with <code>:7200</code>. Check that your computer is on the same network as the LIMS-ONE.</td></tr>
+      <tr><th scope="row">No System / Maintenance section, or the label says READ-ONLY</th><td>This LIMS-ONE isn't set up to update itself. Contact your LECS Energy representative.</td></tr>
+      <tr><th scope="row">Unreachable, or “registry not reachable”</th><td>The LIMS-ONE can't reach the update server. Check its internet connection and the firewall addresses above.</td></tr>
+      <tr><th scope="row">Not enough free disk space</th><td>Nothing was changed. Contact your LECS Energy representative for help freeing space.</td></tr>
+      <tr><th scope="row">FAILED, with “pull failed, nothing changed”</th><td>The download didn't finish, and your current version is still running. Check the internet connection and try again.</td></tr>
+      <tr><th scope="row">ROLLED-BACK</th><td>The new version didn't start correctly, so the LIMS-ONE went back to your previous version. You can keep using it. Contact your LECS Energy representative before you try again.</td></tr>
+      <tr><th scope="row">FAILED with any other message, or still RUNNING after 30 minutes</th><td>Don't turn off the LIMS-ONE. Contact your LECS Energy representative.</td></tr>
+    </tbody>
+  </table></div>
+  <p>When you contact us, include your version number and a screenshot of the <b>System / Maintenance</b> section.</p>
+</main>
+<footer>Screenshots show version 7.0.26342. Your version numbers will be different.</footer>
+</body>
+</html>
